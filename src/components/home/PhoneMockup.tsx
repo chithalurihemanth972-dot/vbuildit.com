@@ -23,7 +23,7 @@ export const PhoneMockup = () => (
     <div className="overflow-hidden rounded-[33px] bg-[#efeae2]">
       <div className="flex items-center gap-2.5 bg-teal px-4 pb-3 pt-5 text-white">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white p-1">
-          <img src="/logo-mark.png" alt="" className="h-full w-full object-contain" />
+          <img src="/logo-mark.png" alt="" width={195} height={192} className="h-full w-full object-contain" />
         </span>
         <span className="leading-tight">
           <span className="block text-[13px] font-bold">VBuildIt</span>
