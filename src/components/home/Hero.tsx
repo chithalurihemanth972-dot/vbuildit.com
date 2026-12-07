@@ -34,7 +34,7 @@ export const Hero = () => (
 
         <motion.div {...rise(0.15)} className="mx-auto max-w-sm text-center lg:mx-0 lg:pt-4 lg:text-left">
           <p className="text-[15px] leading-relaxed text-muted">
-            Share your name, college and branch. We send a clear price on WhatsApp, build your project, and hand it over
+            Tell us the project you need. We send a clear price on WhatsApp, build it, and hand it over
             ready to submit.
           </p>
           <Link to="/quote" className="btn btn-lime mt-5">

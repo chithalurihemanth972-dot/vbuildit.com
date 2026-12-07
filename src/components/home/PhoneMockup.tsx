@@ -6,12 +6,16 @@ type Bubble = { from: 'student' | 'us'; text: string; time: string };
 const CHAT: Bubble[] = [
   {
     from: 'student',
-    text: 'Hi VBuildIt team, I want a quotation for a project.\n\nName: Ravi\nCollege: JNTU Hyderabad\nBranch: CSE',
+    text:
+      'Hi VBuildIt team, I want a quotation for a project.\n\nName: Ravi\nCollege: JNTU Hyderabad\nBranch: CSE\n\nProject name: Face recognition attendance\nDetails: Web dashboard + monthly report',
     time: '10:02',
   },
-  { from: 'us', text: 'Hi Ravi! Got your details. Which project do you have in mind?', time: '10:04' },
-  { from: 'student', text: 'Face recognition attendance system', time: '10:05' },
-  { from: 'us', text: 'Done. Code, report, PPT and viva prep included. Here is your quote — delivery in 6 days.', time: '10:07' },
+  {
+    from: 'us',
+    text: 'Hi Ravi! Got your project details. Code, report, PPT and viva prep included. Here is your quote — delivery in 6 days.',
+    time: '10:05',
+  },
+  { from: 'student', text: 'Done, let’s start 👍', time: '10:06' },
 ];
 
 export const PhoneMockup = () => (

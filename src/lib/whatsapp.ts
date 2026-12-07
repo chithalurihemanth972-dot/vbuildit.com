@@ -12,6 +12,8 @@ export type QuoteRequest = {
   mobile: string;
   college: string;
   branch: string;
+  projectName: string;
+  projectDetails: string;
 };
 
 /** Quotation request the student sends us on WhatsApp. */
@@ -23,6 +25,9 @@ export const quoteMessage = (q: QuoteRequest) =>
     `*Mobile:* ${q.mobile}`,
     `*College:* ${q.college}`,
     `*Branch:* ${q.branch}`,
+    '',
+    `*Project name:* ${q.projectName}`,
+    `*Project details:* ${q.projectDetails.trim() || 'Will share on chat'}`,
   ].join('\n');
 
 /** Message for a student asking about one specific project from the list. */

@@ -197,7 +197,7 @@ export const FinalCta = () => (
           this week.
         </h2>
         <p className="mt-4 max-w-md text-ink/75">
-          The quote is free. Tell us your college and branch and we will reply on WhatsApp with the price.
+          The quote is free. Tell us the project you need and we will reply on WhatsApp with the price.
         </p>
       </div>
       <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
