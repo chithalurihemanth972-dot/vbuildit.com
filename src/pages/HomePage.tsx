@@ -1,16 +1,17 @@
-import { useNavigate } from 'react-router-dom';
-import { Hero } from '../components/Hero';
-import { HomeCursor } from '../components/home/HomeCursor';
-import { HomeExperience } from '../components/home/HomeExperience';
+import { Hero } from '../components/home/Hero';
+import { Faq, Reviews } from '../components/home/Reviews';
+import { Features, FinalCta, HowItWorks, ProjectsPreview, TechStrip, WhySection } from '../components/home/Sections';
 
-export const HomePage = () => {
-  const navigate = useNavigate();
-
-  return (
-    <>
-      <HomeCursor />
-      <Hero onExplore={() => navigate('/domains')} />
-      <HomeExperience onExplore={() => navigate('/domains')} />
-    </>
-  );
-};
+export const HomePage = () => (
+  <>
+    <Hero />
+    <TechStrip />
+    <WhySection />
+    <Features />
+    <HowItWorks />
+    <ProjectsPreview />
+    <Reviews />
+    <Faq />
+    <FinalCta />
+  </>
+);
