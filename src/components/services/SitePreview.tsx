@@ -117,7 +117,7 @@ const EVENTS = [
   { name: 'Muhurtham', when: 'Feb 14 · 9:15 AM', note: 'Taj Krishna' },
 ];
 
-const Wedding = () => (
+const WeddingDesktop = () => (
   <Fit>
     <Frame url="ravi-weds-priya.com" dark>
       <div
@@ -206,6 +206,62 @@ const Wedding = () => (
     />
   </Fit>
 );
+
+/** The invite as guests actually open it: on a phone, from a WhatsApp link. */
+const WeddingPhone = () => (
+  <Phone dark>
+    <div
+      className="absolute inset-0 text-[#f7e7c6]"
+      style={{ background: 'radial-gradient(130% 70% at 50% 0%, #5a1030 0%, #2a0716 50%, #12030a 100%)' }}
+    >
+      <Suspense fallback={null}>
+        <PetalsCanvas className="pointer-events-none absolute inset-0 h-full w-full" />
+      </Suspense>
+      <div className="pointer-events-none absolute inset-2.5 rounded-[30px] border border-[#d4af6a]/25" />
+      <Corner className="left-2.5 top-2.5 !h-10 !w-10" />
+      <Corner className="right-2.5 top-2.5 !h-10 !w-10 -scale-x-100" />
+
+      <div className="relative flex h-full flex-col items-center px-6 pt-12 text-center">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#d4af6a]/60 font-vows text-xl text-[#f3d98f]">
+          R&amp;P
+        </span>
+        <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.5em] text-[#d4af6a]">Save the date</p>
+        <p className="gold-foil mt-1 px-3 font-vows text-[64px] leading-[0.95]">Ravi</p>
+        <p className="font-serif text-2xl italic text-[#d4af6a]">&amp;</p>
+        <p className="gold-foil px-3 font-vows text-[64px] leading-[0.95]">Priya</p>
+        <p className="mt-2 font-serif text-[15px] italic text-[#f7e7c6]/80">are tying the knot</p>
+
+        <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.35em] text-[#f7e7c6]/60">✦ Scratch to reveal ✦</p>
+        <div className="mt-2.5 flex gap-3">
+          {DATE.map((d) => (
+            <ScratchReveal key={d.value}>
+              <span className={`gold-foil font-serif font-bold ${d.size}`}>{d.value}</span>
+            </ScratchReveal>
+          ))}
+        </div>
+
+        <div className="mt-5 w-full space-y-2">
+          {EVENTS.map((e) => (
+            <div
+              key={e.name}
+              className="flex items-center justify-between rounded-xl border border-[#d4af6a]/25 bg-white/[0.06] px-3.5 py-2.5 text-left backdrop-blur-md"
+            >
+              <span className="font-serif text-lg font-semibold leading-none text-[#f3d98f]">{e.name}</span>
+              <span className="text-[11px] font-bold">{e.when}</span>
+            </div>
+          ))}
+        </div>
+
+        <span className="mt-4 w-full rounded-full bg-gradient-to-r from-[#b8862f] via-[#f6e3a1] to-[#b8862f] py-3 text-xs font-extrabold uppercase tracking-[0.18em] text-[#3a0a1c]">
+          RSVP now
+        </span>
+      </div>
+    </div>
+  </Phone>
+);
+
+/** Laptop-style preview on wide screens, phone-style on phones. */
+const Wedding = () => (useWide() ? <WeddingDesktop /> : <WeddingPhone />);
 
 /* ---------------------------------------------------------------- portfolio */
 
@@ -514,7 +570,7 @@ const NAV = [
   { icon: Settings, label: 'Settings' },
 ];
 
-const Business = () => {
+const BusinessDesktop = () => {
   const chart = chartPaths(REVENUE, 300, 86);
   return (
     <Fit>
@@ -686,6 +742,111 @@ const Business = () => {
     </Fit>
   );
 };
+
+/** The SaaS landing page as a phone shows it, with the product right under the headline. */
+const BusinessPhone = () => {
+  const chart = chartPaths(REVENUE, 240, 70);
+  return (
+    <Phone>
+      <div className="absolute inset-0 overflow-hidden bg-white text-[#0f172a]">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage: 'linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+            maskImage: 'radial-gradient(ellipse at 50% 0%, black 15%, transparent 60%)',
+            WebkitMaskImage: 'radial-gradient(ellipse at 50% 0%, black 15%, transparent 60%)',
+          }}
+        />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[360px] -translate-x-1/2 rounded-full"
+          style={{ background: 'radial-gradient(closest-side, rgba(124,58,237,0.3), rgba(37,99,235,0.12), transparent)' }}
+        />
+
+        <div className="relative flex items-center justify-between px-6 pt-4 text-[11px] font-bold">
+          <span>9:41</span>
+          <span className="flex items-center gap-1" aria-hidden="true">
+            <span className="h-2 w-3 rounded-[2px] bg-[#0f172a]" />
+            <span className="h-2 w-5 rounded-[3px] border border-[#0f172a]/80" />
+          </span>
+        </div>
+
+        <div className="relative flex items-center justify-between px-5 pt-5">
+          <span className="flex items-center gap-2 text-[15px] font-extrabold tracking-tight">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#2563eb] text-white">
+              <Layers size={14} />
+            </span>
+            Flowdesk
+          </span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#e2e8f0] bg-white">
+            <Menu size={14} />
+          </span>
+        </div>
+
+        <div className="relative px-5 pt-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e2e8f0] bg-white/80 py-1 pl-1 pr-2.5 text-[10px] font-semibold text-[#475569]">
+            <span className="rounded-full bg-[#7c3aed] px-1.5 py-0.5 text-[9px] font-bold text-white">New</span>
+            AI invoices are here <ArrowRight size={10} />
+          </span>
+          <p className="mt-3 text-[29px] font-extrabold leading-[1.05] tracking-[-0.035em]">
+            Run your business from{' '}
+            <span className="bg-gradient-to-r from-[#7c3aed] to-[#2563eb] bg-clip-text text-transparent">one dashboard.</span>
+          </p>
+          <p className="mt-2.5 text-[12px] leading-relaxed text-[#64748b]">Orders, invoices, customers and payments in one place.</p>
+          <span className="mt-4 block rounded-full bg-gradient-to-r from-[#7c3aed] to-[#2563eb] py-3 text-[13px] font-bold text-white shadow-[0_8px_20px_-8px_rgba(124,58,237,0.8)]">
+            Start free trial
+          </span>
+        </div>
+
+        <div className="relative mx-4 mt-5 rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-2.5 shadow-[0_-10px_30px_-18px_rgba(15,23,42,0.35)]">
+          <div className="grid grid-cols-2 gap-2">
+            {KPIS.slice(0, 2).map((k) => (
+              <div key={k.label} className="rounded-xl border border-[#e2e8f0] bg-white p-2.5">
+                <span className="block text-[10px] font-semibold text-[#64748b]">{k.label}</span>
+                <span className="block text-[17px] font-extrabold tracking-tight">{k.value}</span>
+                <span className="flex items-center gap-0.5 text-[10px] font-bold text-[#16a34a]">
+                  <TrendingUp size={10} /> {k.change}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="mt-2 rounded-xl border border-[#e2e8f0] bg-white p-2.5">
+            <span className="text-[11px] font-bold">Revenue · 12 months</span>
+            <svg viewBox="0 0 240 74" className="mt-1 h-[64px] w-full overflow-visible" aria-hidden="true">
+              <defs>
+                <linearGradient id="rev-fill-phone" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#7c3aed" stopOpacity="0.3" />
+                  <stop offset="100%" stopColor="#7c3aed" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path d={chart.area} fill="url(#rev-fill-phone)" />
+              <path d={chart.line} fill="none" stroke="#7c3aed" strokeWidth="2" />
+              <circle cx={chart.last[0]} cy={chart.last[1]} r="3.5" fill="#fff" stroke="#7c3aed" strokeWidth="2" />
+            </svg>
+          </div>
+          <div className="mt-2 rounded-xl border border-[#e2e8f0] bg-white px-2.5 py-1">
+            {ORDERS.slice(0, 2).map((o) => (
+              <div key={o.id} className="flex items-center gap-2 border-b border-[#f1f5f9] py-2 text-[11px] last:border-0">
+                <span className="flex-1 font-semibold">{o.name}</span>
+                <span className="font-bold">{o.amount}</span>
+                <span
+                  className={`w-[54px] rounded-full py-0.5 text-center text-[9px] font-bold ${
+                    o.status === 'Paid' ? 'bg-[#dcfce7] text-[#15803d]' : 'bg-[#fef3c7] text-[#b45309]'
+                  }`}
+                >
+                  {o.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Phone>
+  );
+};
+
+/** Laptop-style preview on wide screens, phone-style on phones. */
+const Business = () => (useWide() ? <BusinessDesktop /> : <BusinessPhone />);
 
 const PREVIEWS: Record<string, () => JSX.Element> = {
   'wedding-websites': Wedding,
