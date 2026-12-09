@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useSyncExternalStore } from 'react';
 import type { JSX, ReactNode } from 'react';
 import {
   ArrowDown,
@@ -11,6 +11,7 @@ import {
   FileText,
   Layers,
   LayoutDashboard,
+  Menu,
   Search,
   Settings,
   ShoppingBag,
@@ -23,6 +24,29 @@ import { ScratchReveal } from './ScratchReveal';
 // three.js loads only when a page with a 3D preview opens
 const PetalsCanvas = lazy(() => import('./three/PetalsCanvas').then((m) => ({ default: m.PetalsCanvas })));
 const BlobCanvas = lazy(() => import('./three/BlobCanvas').then((m) => ({ default: m.BlobCanvas })));
+
+/** True on screens wide enough for the laptop-style previews (Tailwind's sm). */
+const WIDE = '(min-width: 640px)';
+const useWide = () =>
+  useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+
+/** Phone body around a sample page: on phones we show the site the way a phone shows it. */
+const Phone = ({ children, dark }: { children: ReactNode; dark?: boolean }) => (
+  <div className="relative w-[300px] rounded-[46px] bg-[#1a1a1d] p-[9px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)] ring-1 ring-black/40">
+    <div className={`relative h-[600px] overflow-hidden rounded-[38px] ${dark ? 'bg-[#07080a] text-white' : 'bg-white'}`}>
+      <span className="absolute left-1/2 top-2.5 z-30 h-[22px] w-[86px] -translate-x-1/2 rounded-full bg-black" />
+      {children}
+    </div>
+  </div>
+);
 
 /** Browser window frame around a sample page, so visitors see what they would get. */
 const Frame = ({ url, dark, children }: { url: string; dark?: boolean; children: ReactNode }) => (
@@ -188,18 +212,18 @@ const Wedding = () => (
 const SKILLS = ['React', 'Three.js', 'WebGL', 'GSAP', 'Node.js', 'Figma', 'Next.js', 'Blender'];
 // a believable year of GitHub activity, fixed so it looks the same on every visit
 const CONTRIBUTIONS = Array.from({ length: 56 }, (_, i) => ((i * 37 + (i % 7) * 11) % 10) / 10);
+// film grain, the usual creative-dev backdrop
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E\")";
 
-const Portfolio = () => (
+const PortfolioDesktop = () => (
   <Fit>
     <Frame url="ananya.dev" dark>
       <div className="relative overflow-hidden bg-[#07080a] text-white">
         {/* film grain + colour glows, the usual creative-dev backdrop */}
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          }}
+          style={{ backgroundImage: GRAIN }}
         />
         <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-[#7c5cfa]/30 blur-3xl" />
         <div className="pointer-events-none absolute right-24 top-48 h-40 w-40 rounded-full bg-lime/20 blur-3xl" />
@@ -341,6 +365,116 @@ const Portfolio = () => (
     />
   </Fit>
 );
+
+/** The same portfolio as a phone shows it: one column, big type, nothing squeezed. */
+const PortfolioPhone = () => (
+  <Phone dark>
+    <div className="pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
+    <div className="pointer-events-none absolute -right-16 top-16 h-56 w-56 rounded-full bg-[#7c5cfa]/35 blur-3xl" />
+    <div className="pointer-events-none absolute -left-10 top-64 h-40 w-40 rounded-full bg-lime/15 blur-3xl" />
+
+    <div className="relative flex items-center justify-between px-6 pt-4 text-[11px] font-bold">
+      <span>9:41</span>
+      <span className="flex items-center gap-1" aria-hidden="true">
+        <span className="h-2 w-3 rounded-[2px] bg-white" />
+        <span className="h-2 w-5 rounded-[3px] border border-white/80" />
+      </span>
+    </div>
+
+    <div className="relative flex items-center justify-between px-5 pt-5 text-[13px]">
+      <span className="flex items-center gap-1.5 font-extrabold tracking-tight">
+        <span className="h-2 w-2 rounded-full bg-lime" /> ananya.dev
+      </span>
+      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15">
+        <Menu size={14} />
+      </span>
+    </div>
+
+    <div className="relative mx-auto mt-1 h-[190px] w-[250px]">
+      <Suspense fallback={null}>
+        <BlobCanvas className="absolute inset-0 h-full w-full" />
+      </Suspense>
+      <span className="absolute left-1 top-10 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold backdrop-blur">
+        WebGL
+      </span>
+      <span className="absolute bottom-8 right-0 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[10px] font-bold backdrop-blur">
+        Shaders ✦
+      </span>
+    </div>
+
+    <div className="relative px-5">
+      <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/80">
+        <span className="relative flex h-2 w-2">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
+        </span>
+        Available for work
+      </span>
+      <p className="mt-3 text-[34px] font-extrabold leading-[0.98] tracking-[-0.045em]">
+        I craft <span className="font-serif font-semibold italic tracking-normal text-lime">digital</span> worlds that feel{' '}
+        <span className="bg-gradient-to-r from-[#b4f07c] via-[#7cc4f0] to-[#a78bfa] bg-clip-text font-serif font-semibold italic tracking-normal text-transparent">
+          alive.
+        </span>
+      </p>
+      <p className="mt-2 text-[12px] text-white/55">Creative developer · Hyderabad</p>
+      <div className="mt-4 grid grid-cols-2 gap-2 text-[13px] font-bold">
+        <span className="flex items-center justify-center gap-1.5 rounded-full bg-white py-2.5 text-ink">
+          View work <ArrowRight size={13} />
+        </span>
+        <span className="flex items-center justify-center gap-1.5 rounded-full border border-white/20 py-2.5">
+          Resume <ArrowDown size={13} />
+        </span>
+      </div>
+    </div>
+
+    <div className="relative mt-5 overflow-hidden border-y border-white/10 py-2">
+      <div className="marquee flex w-max gap-5">
+        {[...SKILLS, ...SKILLS].map((s, i) => (
+          <span key={i} className="display flex items-center gap-5 text-[16px] text-white/75">
+            {s} <span className="text-lime">✦</span>
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div className="relative grid grid-cols-2 gap-2 p-3">
+      <div
+        className="relative col-span-2 h-[92px] overflow-hidden rounded-2xl p-3.5"
+        style={{
+          background:
+            'radial-gradient(circle at 15% 20%, #7c5cfa 0%, transparent 55%), radial-gradient(circle at 90% 30%, #2dd4bf 0%, transparent 50%), radial-gradient(circle at 50% 120%, #b4f07c 0%, transparent 55%), #15121f',
+        }}
+      >
+        <span className="text-[9px] font-bold uppercase tracking-widest text-white/70">Featured · 2026</span>
+        <p className="mt-1 text-[17px] font-extrabold leading-[1.05] tracking-tight">
+          Nebula — 3D product
+          <br />
+          configurator
+        </p>
+        <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-white text-ink">
+          <ArrowUpRight size={14} />
+        </span>
+      </div>
+      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+        <span className="display block text-[30px] leading-none text-lime">48</span>
+        <span className="mt-1 block text-[10px] font-semibold text-white/60">projects shipped</span>
+      </div>
+      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3">
+        <div className="grid grid-cols-8 gap-[3px]">
+          {CONTRIBUTIONS.slice(0, 24).map((v, i) => (
+            <span key={i} className="aspect-square rounded-[2px] bg-lime" style={{ opacity: 0.12 + v * 0.88 }} />
+          ))}
+        </div>
+        <span className="mt-1.5 flex items-center gap-1 text-[10px] font-bold text-white/70">
+          <Star size={10} className="text-lime" fill="currentColor" /> 1.2k on GitHub
+        </span>
+      </div>
+    </div>
+  </Phone>
+);
+
+/** Laptop-style preview on wide screens, phone-style on phones; only one 3D scene runs. */
+const Portfolio = () => (useWide() ? <PortfolioDesktop /> : <PortfolioPhone />);
 
 /* ----------------------------------------------------------------- business */
 
