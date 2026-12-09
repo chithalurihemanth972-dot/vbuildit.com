@@ -33,3 +33,21 @@ export const quoteMessage = (q: QuoteRequest) =>
 /** Message for a student asking about one specific project from the list. */
 export const projectInterestMessage = (title: string) =>
   `Hi VBuildIt team, I'm interested in the project "${title}". Can you share the price and details?`;
+
+/** Enquiry from a service page form (wedding, portfolio, business website). */
+export const serviceEnquiryMessage = (
+  intro: string,
+  name: string,
+  mobile: string,
+  extra: { label: string; value: string }[],
+  details: string,
+) =>
+  [
+    intro,
+    '',
+    `*Name:* ${name}`,
+    `*Mobile:* ${mobile}`,
+    ...extra.filter((e) => e.value.trim()).map((e) => `*${e.label}:* ${e.value.trim()}`),
+    '',
+    `*Details:* ${details.trim() || 'Will share on chat'}`,
+  ].join('\n');

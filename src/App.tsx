@@ -10,6 +10,8 @@ import { QuotePage } from './pages/QuotePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
+import { ServicePage } from './pages/ServicePage';
+import { SERVICES } from './data/services';
 
 function App() {
   return (
@@ -27,6 +29,10 @@ function App() {
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/testimonials" element={<TestimonialsPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            {/* one standalone page per website service, each with its own WhatsApp message */}
+            {SERVICES.map((s) => (
+              <Route key={s.slug} path={`/${s.slug}`} element={<ServicePage service={s} />} />
+            ))}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
           <Footer />

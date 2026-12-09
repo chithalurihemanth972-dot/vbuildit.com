@@ -1,15 +1,18 @@
 import { Link } from 'react-router-dom';
 import { CONFIG } from '../../config';
-import { whatsappLink } from '../../lib/whatsapp';
+import { SERVICES } from '../../data/services';
+import { usePageWhatsApp } from '../../lib/usePageWhatsApp';
 import { Logo } from './Logo';
 
-export const Footer = () => (
+export const Footer = () => {
+  const { href } = usePageWhatsApp();
+  return (
   <footer className="border-t border-line">
-    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
       <div>
         <Logo />
         <p className="mt-4 max-w-xs text-sm text-muted">
-          Final-year software projects for engineering students, delivered in less than a week.
+          Final-year projects for engineering students, plus wedding, portfolio and business websites.
         </p>
       </div>
 
@@ -24,10 +27,19 @@ export const Footer = () => (
       </div>
 
       <div>
+        <h2 className="text-sm font-bold">Websites</h2>
+        <ul className="mt-4 space-y-2.5 text-sm text-muted">
+          {SERVICES.map((s) => (
+            <li key={s.slug}><Link to={`/${s.slug}`} className="hover:text-ink">{s.name}</Link></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
         <h2 className="text-sm font-bold">Talk to us</h2>
         <ul className="mt-4 space-y-2.5 text-sm text-muted">
           <li>
-            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+            <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
               WhatsApp {CONFIG.phone}
             </a>
           </li>
@@ -39,4 +51,5 @@ export const Footer = () => (
       © {new Date().getFullYear()} {CONFIG.brandName}. All rights reserved.
     </p>
   </footer>
-);
+  );
+};

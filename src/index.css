@@ -15,6 +15,9 @@
   --font-sans: "Manrope", system-ui, sans-serif;
   --font-display: "Anton", "Arial Narrow", Impact, sans-serif;
   --font-script: "Caveat", cursive;
+  /* sample wedding site in the wedding page preview */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-vows: "Great Vibes", cursive;
 }
 
 @layer base {
@@ -75,5 +78,51 @@
   }
   .field-label {
     @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+}
+
+/* ---- effects used by the sample sites in the service page previews ---- */
+@layer components {
+  /* shimmering gold-foil text for the wedding invite */
+  .gold-foil {
+    background: linear-gradient(100deg, #a8782a 0%, #f6e3a1 22%, #c8963e 40%, #fff2c4 50%, #b8862f 62%, #f3d98f 80%, #a8782a 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil 6s linear infinite;
+  }
+  .marquee {
+    animation: marquee 16s linear infinite;
+  }
+  .eq-bar {
+    transform-origin: bottom;
+    animation: eq 1s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gold-foil,
+    .marquee,
+    .eq-bar {
+      animation: none;
+    }
+  }
+}
+
+@keyframes foil {
+  to {
+    background-position: -250% 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes eq {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
   }
 }
