@@ -1,21 +1,15 @@
 
-import { Brain, Cpu, Shield, Database, Globe, Smartphone, BarChart3, Link2, Cloud, CircuitBoard } from 'lucide-react';
+import { Brain, Shield, Globe, Smartphone, BarChart3, Link2, Cloud } from 'lucide-react';
 
+// VBuildIt builds software projects only.
 export const DOMAINS = [
-  // SOFTWARE CATEGORY
-  { id: 'ai-ml', name: 'AI & Machine Learning', icon: Brain, color: '#0A84FF', category: 'Software' },
-  { id: 'web-dev', name: 'Full-Stack Web', icon: Globe, color: '#BF5AF2', category: 'Software' },
-  { id: 'app-dev', name: 'App Development', icon: Smartphone, color: '#64D2FF', category: 'Software' },
-  { id: 'cyber', name: 'Cybersecurity', icon: Shield, color: '#FF375F', category: 'Software' },
-  { id: 'data-science', name: 'Data Science & Analytics', icon: BarChart3, color: '#30D158', category: 'Software' },
-  { id: 'blockchain', name: 'Blockchain & Web3', icon: Link2, color: '#FF9F0A', category: 'Software' },
-  { id: 'cloud-devops', name: 'Cloud & DevOps', icon: Cloud, color: '#64D2FF', category: 'Software' },
-
-  // HARDWARE CATEGORY
-  { id: 'iot', name: 'IoT & Embedded Systems', icon: Cpu, color: '#FF9F0A', category: 'Hardware' },
-  { id: 'robotics', name: 'Robotics & Automation', icon: Database, color: '#30D158', category: 'Hardware' },
-  { id: 'ev-tech', name: 'EV & Power Systems', icon: Smartphone, color: '#FF453A', category: 'Hardware' },
-  { id: 'vlsi', name: 'VLSI & Embedded', icon: CircuitBoard, color: '#BF5AF2', category: 'Hardware' },
+  { id: 'ai-ml', name: 'AI & Machine Learning', short: 'AI & ML', icon: Brain },
+  { id: 'web-dev', name: 'Full-Stack Web', short: 'Web', icon: Globe },
+  { id: 'app-dev', name: 'App Development', short: 'Mobile apps', icon: Smartphone },
+  { id: 'data-science', name: 'Data Science & Analytics', short: 'Data science', icon: BarChart3 },
+  { id: 'cyber', name: 'Cybersecurity', short: 'Cybersecurity', icon: Shield },
+  { id: 'blockchain', name: 'Blockchain & Web3', short: 'Blockchain', icon: Link2 },
+  { id: 'cloud-devops', name: 'Cloud & DevOps', short: 'Cloud', icon: Cloud },
 ];
 
 export const PROJECTS = [
@@ -26,7 +20,7 @@ export const PROJECTS = [
     description: 'Detect crop diseases and fertilizer patterns from drone imagery with a deployable web dashboard.',
     tech: ['Python', 'TensorFlow', 'OpenCV'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -36,7 +30,7 @@ export const PROJECTS = [
     description: 'Analyze market sentiment from social feeds and news headlines using BERT + API integration.',
     tech: ['PyTorch', 'HuggingFace', 'FastAPI'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -46,7 +40,7 @@ export const PROJECTS = [
     description: 'Speech-to-text mock interview evaluator with confidence score, keyword coverage, and report PDF.',
     tech: ['Python', 'Whisper', 'Streamlit'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -56,7 +50,7 @@ export const PROJECTS = [
     description: 'Secure patient record platform with role-based access, PDF export, and analytics panel.',
     tech: ['React', 'Node.js', 'MongoDB', 'AWS'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -66,7 +60,7 @@ export const PROJECTS = [
     description: 'Realtime resume optimization based on JD matching with PDF export and recruiter score.',
     tech: ['Next.js', 'Tailwind', 'GPT-4'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -76,7 +70,7 @@ export const PROJECTS = [
     description: 'Track student eligibility, interview rounds, and placement offers with admin dashboard.',
     tech: ['React', 'Express', 'PostgreSQL'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -86,7 +80,7 @@ export const PROJECTS = [
     description: 'QR + geo-fenced attendance app with faculty controls and automatic report generation.',
     tech: ['Flutter', 'Firebase', 'Dart'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -96,7 +90,7 @@ export const PROJECTS = [
     description: 'Student event planner app with reminders, registrations, and push notifications.',
     tech: ['React Native', 'Node.js', 'MongoDB'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -106,28 +100,8 @@ export const PROJECTS = [
     description: 'Group expense settlement app with UPI-friendly split logic and monthly export summary.',
     tech: ['Kotlin', 'Room DB', 'Firebase'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
-  },
-  {
-    id: 10,
-    domainId: 'iot',
-    title: 'Smart Grid Energy Monitor',
-    description: 'Realtime power monitoring board with mobile alerts and predictive load analytics.',
-    tech: ['ESP32', 'Arduino', 'MQTT', 'React'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 11,
-    domainId: 'iot',
-    title: 'Smart Helmet Safety System',
-    description: 'Accident detection helmet with SOS notifications, GPS coordinates, and motion sensors.',
-    tech: ['ESP8266', 'MPU6050', 'Blynk'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
   },
   {
     id: 12,
@@ -136,7 +110,7 @@ export const PROJECTS = [
     description: 'Network packet analyzer to detect and classify DDoS patterns with alert and report module.',
     tech: ['Python', 'Scapy', 'ELK Stack'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -146,7 +120,7 @@ export const PROJECTS = [
     description: 'Browser-integrated phishing detector with ML risk scoring and URL blacklist engine.',
     tech: ['Python', 'Flask', 'LightGBM'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -156,50 +130,9 @@ export const PROJECTS = [
     description: 'AES encrypted cloud file locker with OTP verification and access logging.',
     tech: ['React', 'Node.js', 'CryptoJS'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
-  {
-    id: 15,
-    domainId: 'robotics',
-    title: 'Line Follower Delivery Bot',
-    description: 'Autonomous line follower robot with payload delivery and obstacle bypass mode.',
-    tech: ['Arduino', 'IR Sensors', 'L298N'],
-    difficulty: 'Beginner',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 16,
-    domainId: 'robotics',
-    title: 'Gesture Controlled Robotic Arm',
-    description: 'Wearable glove-based robotic arm control system with motion mapping and calibration.',
-    tech: ['Arduino Nano', 'Servo Motors', 'MPU6050'],
-    difficulty: 'Advanced',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 17,
-    domainId: 'ev-tech',
-    title: 'EV Battery Health Analyzer',
-    description: 'Monitor battery life cycle, temperature trend, and charge-discharge efficiency.',
-    tech: ['Python', 'MATLAB', 'IoT Sensors'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 18,
-    domainId: 'ev-tech',
-    title: 'Solar EV Charging Planner',
-    description: 'Hybrid charging scheduler with solar prediction and dynamic load balancing.',
-    tech: ['React', 'Node.js', 'Chart.js'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  // ---- NEW: more AI/ML ----
   {
     id: 19,
     domainId: 'ai-ml',
@@ -207,7 +140,7 @@ export const PROJECTS = [
     description: 'Face detection, eye-tracking alerts and malpractice reports with admin dashboard.',
     tech: ['Python', 'OpenCV', 'React'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -217,10 +150,9 @@ export const PROJECTS = [
     description: 'Realtime hand-gesture to speech converter with mobile-friendly demo UI.',
     tech: ['Python', 'MediaPipe', 'TensorFlow'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: Data Science ----
   {
     id: 21,
     domainId: 'data-science',
@@ -228,7 +160,7 @@ export const PROJECTS = [
     description: 'Predict placement chances from CGPA, skills and internships with visual analytics.',
     tech: ['Python', 'Pandas', 'Streamlit'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -238,7 +170,7 @@ export const PROJECTS = [
     description: 'Time-series demand forecasting with interactive charts and export reports.',
     tech: ['Python', 'Prophet', 'Plotly'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -248,10 +180,9 @@ export const PROJECTS = [
     description: 'Hashtag trend tracking, word clouds and engagement scoring dashboard.',
     tech: ['Python', 'NLTK', 'React'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: Blockchain ----
   {
     id: 24,
     domainId: 'blockchain',
@@ -259,7 +190,7 @@ export const PROJECTS = [
     description: 'Tamper-proof degree certificate verification with QR + smart contract.',
     tech: ['Solidity', 'React', 'Ethers.js'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -269,10 +200,9 @@ export const PROJECTS = [
     description: 'Secure campus voting app with wallet login and transparent result counting.',
     tech: ['Solidity', 'Next.js', 'Hardhat'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: Cloud & DevOps ----
   {
     id: 26,
     domainId: 'cloud-devops',
@@ -280,7 +210,7 @@ export const PROJECTS = [
     description: 'Docker + CI/CD pipeline to deploy student projects with live URL and logs.',
     tech: ['Docker', 'GitHub Actions', 'AWS'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -290,10 +220,9 @@ export const PROJECTS = [
     description: 'Track AWS usage, alerts for overspend and optimization suggestions panel.',
     tech: ['React', 'Node.js', 'AWS APIs'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
-  // ---- NEW: Web (more) ----
   {
     id: 28,
     domainId: 'web-dev',
@@ -301,7 +230,7 @@ export const PROJECTS = [
     description: 'Room-wise complaint tickets with warden approval flow and status tracking.',
     tech: ['React', 'Firebase', 'Tailwind'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -311,10 +240,9 @@ export const PROJECTS = [
     description: 'Post gigs, bid, chat and review system for campus freelancing.',
     tech: ['Next.js', 'MongoDB', 'Stripe'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: App (more) ----
   {
     id: 30,
     domainId: 'app-dev',
@@ -322,10 +250,9 @@ export const PROJECTS = [
     description: 'Live bus location, ETA alerts and route-wise student list.',
     tech: ['Flutter', 'Google Maps', 'Firebase'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: Cyber (more) ----
   {
     id: 31,
     domainId: 'cyber',
@@ -333,84 +260,9 @@ export const PROJECTS = [
     description: 'Detect unknown devices on network with instant alerts and blocklist.',
     tech: ['Python', 'Scapy', 'Flask'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
-  // ---- NEW: IoT (more) ----
-  {
-    id: 32,
-    domainId: 'iot',
-    title: 'IoT Water Quality Monitor',
-    description: 'pH, TDS and turbidity sensing with cloud dashboard and SMS alerts.',
-    tech: ['ESP32', 'Firebase', 'React'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 33,
-    domainId: 'iot',
-    title: 'Smart Home Automation Hub',
-    description: 'Control lights, fans and door locks from app with voice assistant support.',
-    tech: ['ESP8266', 'Relay', 'Blynk'],
-    difficulty: 'Beginner',
-    duration: '1-2 Weeks',
-    trending: false,
-  },
-  // ---- NEW: Robotics (more) ----
-  {
-    id: 34,
-    domainId: 'robotics',
-    title: 'Pick-and-Place Warehouse Bot',
-    description: 'Color-sorting pick bot with conveyor sync and mobile control.',
-    tech: ['Arduino', 'Servo', 'Bluetooth'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 35,
-    domainId: 'robotics',
-    title: 'Fire Fighting Robot',
-    description: 'Flame-sensor robot with water pump, navigation and remote override.',
-    tech: ['Arduino', 'Flame Sensor', 'L298N'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  // ---- NEW: EV (more) ----
-  {
-    id: 36,
-    domainId: 'ev-tech',
-    title: 'Smart EV Charging Cost Estimator',
-    description: 'Estimate charging cost, time and station finder with map UI.',
-    tech: ['React', 'Node.js', 'Maps API'],
-    difficulty: 'Beginner',
-    duration: '1-2 Weeks',
-    trending: false,
-  },
-  // ---- NEW: VLSI & Embedded ----
-  {
-    id: 37,
-    domainId: 'vlsi',
-    title: 'Digital Door Lock with FPGA',
-    description: 'Verilog-based keypad lock with 7-seg display and brute-force lockout.',
-    tech: ['Verilog', 'FPGA', 'Vivado'],
-    difficulty: 'Advanced',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 38,
-    domainId: 'vlsi',
-    title: 'Traffic Light Controller on VLSI',
-    description: 'FSM-based 4-way traffic controller with simulation + hardware demo.',
-    tech: ['VHDL', 'ModelSim', 'FPGA'],
-    difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
-    trending: false,
-  },
-  // ---- ROUND 3: even more ----
   {
     id: 39,
     domainId: 'ai-ml',
@@ -418,7 +270,7 @@ export const PROJECTS = [
     description: 'Paste code, get bugs, fixes and viva questions auto-generated with score.',
     tech: ['Python', 'OpenAI', 'React'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -428,7 +280,7 @@ export const PROJECTS = [
     description: 'Classify news articles as real or fake with confidence meter and source check.',
     tech: ['Python', 'BERT', 'Flask'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -438,7 +290,7 @@ export const PROJECTS = [
     description: 'Senior-junior mentorship, referrals and success stories with chat.',
     tech: ['React', 'Node.js', 'Socket.io'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -448,7 +300,7 @@ export const PROJECTS = [
     description: 'MCQ + coding tests, timer, negative marking and instant rank list.',
     tech: ['Next.js', 'PostgreSQL', 'Redis'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -458,7 +310,7 @@ export const PROJECTS = [
     description: 'Mandi price trends, best-time-to-sell suggestion with SMS summary.',
     tech: ['Python', 'Sklearn', 'Streamlit'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -468,7 +320,7 @@ export const PROJECTS = [
     description: 'Find nearby donors by blood group with emergency SOS broadcast.',
     tech: ['Flutter', 'Firebase', 'Maps'],
     difficulty: 'Intermediate',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: true,
   },
   {
@@ -478,28 +330,8 @@ export const PROJECTS = [
     description: 'Bulk password audit, breach-check via API and policy enforcement report.',
     tech: ['React', 'Node.js', 'HaveIBeenPwned API'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
-  },
-  {
-    id: 46,
-    domainId: 'iot',
-    title: 'Air Quality Monitor with Alerts',
-    description: 'PM2.5, CO2 sensing with AQI dashboard and parent SMS alerts.',
-    tech: ['ESP32', 'MQ135', 'ThingSpeak'],
-    difficulty: 'Beginner',
-    duration: '1-2 Weeks',
-    trending: true,
-  },
-  {
-    id: 47,
-    domainId: 'robotics',
-    title: 'Voice Controlled Wheelchair Bot',
-    description: 'Voice-command wheelchair prototype with obstacle stop and SOS button.',
-    tech: ['Arduino', 'Voice Module', 'Ultrasonic'],
-    difficulty: 'Advanced',
-    duration: '1-2 Weeks',
-    trending: true,
   },
   {
     id: 48,
@@ -508,7 +340,7 @@ export const PROJECTS = [
     description: 'Tamper-proof land ownership records with document hash on chain.',
     tech: ['Solidity', 'IPFS', 'React'],
     difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
   {
@@ -518,17 +350,7 @@ export const PROJECTS = [
     description: 'Ping 50 sites every minute, downtime alerts on mail with status page.',
     tech: ['Node.js', 'Docker', 'Uptime Kuma'],
     difficulty: 'Beginner',
-    duration: '1-2 Weeks',
-    trending: false,
-  },
-  {
-    id: 50,
-    domainId: 'ev-tech',
-    title: 'Regenerative Braking Analyzer',
-    description: 'Simulate energy recovery in EVs with graphs and efficiency report.',
-    tech: ['MATLAB', 'Python', 'Simulink'],
-    difficulty: 'Advanced',
-    duration: '1-2 Weeks',
+    duration: 'Under 1 Week',
     trending: false,
   },
 ];

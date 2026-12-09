@@ -7,12 +7,6 @@ export const TESTIMONIALS = [
     avatar: 'https://i.pravatar.cc/150?u=rahul',
   },
   {
-    name: 'Priya Patel',
-    college: 'SRM University',
-    text: 'I was struggling with IoT hardware, but they delivered the complete project in 1-2 weeks with setup support, report, PPT, and demo guidance.',
-    avatar: 'https://i.pravatar.cc/150?u=priya',
-  },
-  {
     name: 'Aditya Verma',
     college: 'VIT Vellore',
     text: 'Simple, fast, and reliable. My Web3 project was delivered in 1-2 weeks and the mentor session cleared every smart contract doubt before my review.',
@@ -23,7 +17,7 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     question: 'How do I get the project files?',
-    answer: 'Once you confirm your project and complete the payment, you will receive a Google Drive link containing all assets including code, report, and PPT. Standard delivery timeline is 1-2 weeks.',
+    answer: 'Once you confirm your project and complete the payment, you will receive a Google Drive link containing all assets including code, report, and PPT. Standard delivery timeline is less than a week.',
   },
   {
     question: 'Will the project run on my laptop?',
